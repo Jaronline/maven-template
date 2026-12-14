@@ -49,12 +49,19 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw spotless:check
+          
+  verify-lockfile:
+    name: Verify GitHub lockfile
+    uses: Jaronline/.github/.github/workflows/reusable-verify-lockfile.yml@main
+    secrets:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   summary:
     name: CI Summary
     needs:
       - build
       - lint
+      - verify-lockfile
     if: always()
     runs-on: ubuntu-latest
     steps:
